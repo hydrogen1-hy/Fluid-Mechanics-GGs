@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets: the bot token must never be committed
+.env
+
+# macOS
+.DS_Store
