@@ -8,11 +8,11 @@ G = 9.81                    # m/s^2
 RHO = 998.2                 # kg/m^3   water at 20 C
 NU = 1.004e-6               # m^2/s    kinematic viscosity of water at 20 C
 P_ATM_KPA = 101.3           # kPa
-P_VAP_KPA = 2.339           # kPa      water at 20 C
-RIVER_LEVEL = 630.0         # m   minimum river level (worst case)
+P_VAP_KPA = 2.339           # kPa      vapour pressure of water at 20 C
+RIVER_LEVEL = 630.0         # m   minimum river level (worst case scenario)
 PUMP_Z = 632.0              # m   pump centreline
-CLARIFIER_Z = 658.0         # m   clarifier outlet (location 13)
-EPS_HDPE_MM = 0.0015        # mm  absolute roughness (ASSUMED: blank in the brief)
+CLARIFIER_Z = 658.0         # m   clarifier outlet 
+EPS_HDPE_MM = 0.0015        # mm  absolute roughness 
 EPS_CS_MM = 0.045           # mm  carbon steel
 ETA = 0.608                 # pump efficiency (constant)
 NPSHR = 8.0                 # m   NPSH required by the pump
@@ -41,11 +41,11 @@ NODES = [(0, 632), (10, 637), (13, 638), (15, 639), (19, 640), (22, 641),
          (45, 650), (55, 651), (67, 658)]
 
 # Material of the 13 segments (segment i runs from location i to i+1): HDPE or CS (carbon steel).
-# Segments 0-1 and 10-11 are the ones where the brief and Table 1 disagree: we use HDPE.
+# HDPE
 MATERIALS = ["HDPE"] + ["CS"] * 9 + ["HDPE"] * 3
-BRANCH_FIRST_SEG = 11        # segments 11-12 and 12-13 are in the clarifier branches (half the flow)
+BRANCH_FIRST_SEG = 11        # segments 11-12 and 12-13 are in the clarifier branches, Q/2
 
-# Table 2: sum of minor-loss coefficients K at each location, with a label
+# Table 2: sum of minor-loss coefficients K at each location
 ELBOW, GATE = 0.39, 0.10
 K_AT = {
     1: (0.51 + 0.62, "reducer+expander"),
@@ -259,10 +259,7 @@ def grade_lines(a):
     closure = rows[-1]["hgl"] - CLARIFIER_Z                              # the outlet must end at the clarifier level
     return rows, closure, h_suction, H
 
-
-# =====================================================================
-#  THE FIVE TASKS AS TEXT  (what the bot posts)
-# =====================================================================
+#This part is for the bot's outputs.
 def table(headers, rows):
     """Right-aligned text table."""
     rows = [[str(c) for c in r] for r in rows]
